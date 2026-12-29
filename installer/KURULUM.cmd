@@ -3,9 +3,10 @@ setlocal EnableExtensions EnableDelayedExpansion
 chcp 65001 >nul 2>&1
 title Leonida Garages v1.0.2 - Otomatik Kurulum
 
+set "SCRIPT_PATH=%~f0"
 set "SCRIPT_DIR=%~dp0"
 set "MOD_SRC=%SCRIPT_DIR%mod_files"
-set "VISE_SRC=%SCRIPT_DIR%prerequisites\VISE-1.0.1"
+set "VISE_URL=https://github.com/letilav0/VISE/releases/latest"
 set "AUTO_YES=0"
 set "ARG_TARGET="
 
@@ -71,18 +72,18 @@ if not "%ARG_TARGET%"=="" (
 )
 
 if "%AUTO_YES%"=="0" (
-    if exist "%VODKA_DIR%" (
+    if exist "!VODKA_DIR!" (
         echo [OK] Runner [VODKA] klasoru otomatik algilandi:
-        echo      %VODKA_DIR%
+        echo      !VODKA_DIR!
     ) else (
         echo [BILGI] Varsayilan VODKA klasoru bulunamadi:
-        echo         %VODKA_DIR%
+        echo         !VODKA_DIR!
     )
     echo.
     echo Varsayilan klasore kurmak icin dogrudan ENTER tusuna basin,
     echo veya farkli bir VODKA / Runner klasoru yolunu yapistirip ENTER tusuna basin:
     set "USER_DIR="
-    set /p "USER_DIR=Hedef klasor [%VODKA_DIR%]: "
+    set /p "USER_DIR=Hedef klasor [!VODKA_DIR!]: "
     if not "!USER_DIR!"=="" set "VODKA_DIR=!USER_DIR!"
 )
 
@@ -97,7 +98,7 @@ if "%VODKA_DIR%"=="" (
 )
 
 if not exist "%VODKA_DIR%" (
-    echo [HATA] Belirtilen klasor bulunamadi: %VODKA_DIR%
+    echo [HATA] Belirtilen klasor bulunamadi: !VODKA_DIR!
     echo        Once VODKA [veya GTA VI runner] kurulumunun yapildigindan emin olun.
     if "%AUTO_YES%"=="0" pause
     exit /b 1
@@ -106,7 +107,7 @@ if not exist "%VODKA_DIR%" (
 echo.
 echo Hedef klasor: "%VODKA_DIR%"
 
-REM 4) Akilli VISE bilesen kontrolu [mevcut VISE varsa dokunmaz, eksikse paketteki VISE 1.0.1'i kurar]
+REM 4) Akilli VISE kontrolu [varsa dokunmaz, yoksa en guncel resmi VISE surumunu GitHub'dan indirip kurar]
 set "MISSING_VISE=0"
 if not exist "%VODKA_DIR%\vise_core.dll" (
     echo [EKSIK] vise_core.dll
@@ -138,30 +139,28 @@ if "%MISSING_VISE%"=="0" (
 set "VISE_READY=0"
 echo.
 echo [BILGI] Hedef klasorde VISE altyapisi eksik veya kurulu degil.
-echo         Bu modun calismasi icin VISE [vise_core.dll, vise-vfs.asi, vise-luau.asi] gereklidir.
-
-if not exist "%VISE_SRC%\Install-VISE.cmd" (
-    echo [UYARI] Pakette prerequisites\VISE-1.0.1\Install-VISE.cmd bulunamadi.
-    echo         VISE altyapisini ayrica kurmaniz gerekir.
-    goto :ASK_CONTINUE_NO_VISE
-)
-
-echo         Gerekli VISE 1.0.1 paketi bu arsivin icinde hazir olarak bulunmaktadir.
+echo         Bu modun calismasi icin resmi VISE [vise_core.dll, vise-vfs.asi, vise-luau.asi] gereklidir.
+echo         Kaynak: %VISE_URL%
 echo.
 set "DO_INSTALL_VISE=E"
 if "%AUTO_YES%"=="0" (
-    set /p "DO_INSTALL_VISE=Paketteki VISE 1.0.1 altyapisi otomatik olarak kurulsun mu? [E/H] [E]: "
+    set /p "DO_INSTALL_VISE=En guncel resmi VISE surumu GitHub'dan otomatik indirilip kurulsun mu? [E/H] [E]: "
 )
 if /I "!DO_INSTALL_VISE!"=="H" goto :ASK_CONTINUE_NO_VISE
 
 echo.
-echo [VISE] Paketteki VISE 1.0.1 kurucusu baslatiliyor...
-call "%VISE_SRC%\Install-VISE.cmd" /install "%VODKA_DIR%" -Menu vise
+echo [VISE] En guncel resmi VISE surumu indiriliyor ve kuruluyor...
+set "LG_SCRIPT_PATH=%SCRIPT_PATH%"
+set "LG_TARGET_DIR=%VODKA_DIR%"
+set "PS_EXE=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+if not exist "%PS_EXE%" set "PS_EXE=powershell.exe"
+set "PSModulePath="
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $src=[System.IO.File]::ReadAllText($env:LG_SCRIPT_PATH); $m='REM #__LEONIDA_'+'VISE_PS_START__'; $i=$src.IndexOf($m); if($i -lt 0){throw 'VISE indirici blogu bulunamadi.'}; & ([scriptblock]::Create($src.Substring($i+$m.Length)))"
 if errorlevel 1 (
     echo.
-    echo [UYARI] VISE otomatik kurulumu tamamlanamadi [kod=%ERRORLEVEL%].
-    echo         Farkli bir runner yapisindaysaniz prerequisites\VISE-1.0.1\Install-VISE.cmd
-    echo         dosyasini dogrudan calistirarak VISE kurulumunu manuel yapabilirsiniz.
+    echo [UYARI] Otomatik VISE indirme/kurulumu tamamlanamadi.
+    echo         Internet baglantinizi kontrol edin veya resmi VISE paketini manuel indirin:
+    echo         %VISE_URL%
     goto :ASK_CONTINUE_NO_VISE
 )
 
@@ -176,7 +175,7 @@ if not exist "%VODKA_DIR%\profiles\natives.1.0.2.1.json" set "VISE_POST_OK=0"
 if "%VISE_POST_OK%"=="1" (
     set "VISE_READY=1"
     echo.
-    echo [OK] VISE 1.0.1 altyapisi basariyla kuruldu.
+    echo [OK] En guncel resmi VISE altyapisi basariyla kuruldu.
     goto :AFTER_VISE_CHECK
 )
 
@@ -307,7 +306,7 @@ echo   - mods\loose\oceanbeach-garaj\ [6 loose override dosyasi]
 if "%VISE_READY%"=="1" (
     echo   - VISE altyapisi : HAZIR
 ) else (
-    echo   - VISE altyapisi : EKSIK [prerequisites\VISE-1.0.1\Install-VISE.cmd ile kurun]
+    echo   - VISE altyapisi : EKSIK [%VISE_URL%]
 )
 echo.
 echo   Oyunu VODKA uzerinden baslatin. Ocean Beach Garage, telefonun
@@ -318,3 +317,138 @@ echo ================================================================
 echo.
 if "%AUTO_YES%"=="0" pause
 exit /b 0
+
+REM #__LEONIDA_VISE_PS_START__
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+$targetDir = $env:LG_TARGET_DIR
+if ([string]::IsNullOrWhiteSpace($targetDir) -or -not [IO.Directory]::Exists($targetDir)) {
+    Write-Host "[HATA] Gecersiz hedef klasor: $targetDir" -ForegroundColor Red
+    exit 1
+}
+
+$apiUrl     = 'https://api.github.com/repos/letilav0/VISE/releases/latest'
+$latestPage = 'https://github.com/letilav0/VISE/releases/latest'
+$ua         = 'Leonida-Garages-Installer/1.0.2'
+
+$tag       = ''
+$zipName   = ''
+$zipUrl    = ''
+$sumsUrl   = ''
+
+try {
+    Write-Host '  [VISE] En guncel surum GitHub API uzerinden sorgulaniyor...' -ForegroundColor Cyan
+    $headers = @{ 'User-Agent' = $ua; 'Accept' = 'application/vnd.github+json' }
+    $rel = Invoke-RestMethod -Uri $apiUrl -Headers $headers -TimeoutSec 25
+    $tag = [string]$rel.tag_name
+    foreach ($a in $rel.assets) {
+        $n = [string]$a.name
+        if ($n -match '^VISE-Runner-Bundle-.*-windows-x64\.zip$') {
+            $zipName = $n
+            $zipUrl  = [string]$a.browser_download_url
+        } elseif ($n -eq 'SHA256SUMS.txt') {
+            $sumsUrl = [string]$a.browser_download_url
+        }
+    }
+} catch {
+    Write-Host '  [VISE] API sorgusu basarisiz, dogrudan releases/latest yonlendirmesi deneniyor...' -ForegroundColor Yellow
+}
+
+if ([string]::IsNullOrWhiteSpace($zipUrl)) {
+    try {
+        $req = [Net.HttpWebRequest]::Create($latestPage)
+        $req.UserAgent = $ua
+        $req.AllowAutoRedirect = $false
+        $req.Timeout = 25000
+        $resp = $req.GetResponse()
+        $loc = [string]$resp.Headers['Location']
+        $resp.Close()
+        if ($loc -match '/releases/tag/v?([0-9]+\.[0-9]+\.[0-9]+[^/\s]*)') {
+            $ver = $Matches[1]
+            $tag = 'v' + $ver
+            $zipName = "VISE-Runner-Bundle-$ver-windows-x64.zip"
+            $zipUrl  = "https://github.com/letilav0/VISE/releases/download/$tag/$zipName"
+            $sumsUrl = "https://github.com/letilav0/VISE/releases/download/$tag/SHA256SUMS.txt"
+        }
+    } catch {
+        Write-Host "  [HATA] En guncel VISE surumu alinamadi: $($_.Exception.Message)" -ForegroundColor Red
+        exit 2
+    }
+}
+
+if ([string]::IsNullOrWhiteSpace($zipUrl)) {
+    Write-Host '  [HATA] VISE-Runner-Bundle windows-x64 paketi bulunamadi.' -ForegroundColor Red
+    exit 2
+}
+
+$tmpDir = Join-Path ([IO.Path]::GetTempPath()) ('leonida_vise_' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+$null = New-Item -ItemType Directory -Path $tmpDir -Force
+
+try {
+    $zipPath    = Join-Path $tmpDir $zipName
+    $extractDir = Join-Path $tmpDir 'extracted'
+
+    Write-Host "  [VISE] Indiriliyor: $zipName ($tag)..." -ForegroundColor Cyan
+    $wc = New-Object System.Net.WebClient
+    try {
+        $wc.Headers.Add('User-Agent', $ua)
+        $wc.DownloadFile($zipUrl, $zipPath)
+        if (-not [IO.File]::Exists($zipPath) -or (Get-Item $zipPath).Length -lt 1000000) {
+            throw 'Indirilen VISE arsivi eksik veya gecersiz.'
+        }
+
+        if (-not [string]::IsNullOrWhiteSpace($sumsUrl)) {
+            try {
+                $sumsPath = Join-Path $tmpDir 'SHA256SUMS.txt'
+                $wc.DownloadFile($sumsUrl, $sumsPath)
+                $expected = ''
+                foreach ($line in [IO.File]::ReadAllLines($sumsPath)) {
+                    if ($line -match '^\s*([0-9a-fA-F]{64})\s+\*?(.+)$') {
+                        if ($Matches[2].Trim() -ieq $zipName) {
+                            $expected = $Matches[1].ToLowerInvariant()
+                            break
+                        }
+                    }
+                }
+                if (-not [string]::IsNullOrWhiteSpace($expected)) {
+                    $actual = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+                    if ($actual -ne $expected) {
+                        throw "SHA-256 dogrulamasi basarisiz (beklenen=$expected, alinan=$actual)."
+                    }
+                    Write-Host '  [VISE] Arsiv SHA-256 butunluk dogrulamasi OK.' -ForegroundColor Green
+                }
+            } catch {
+                if ($_.Exception.Message -like 'SHA-256*') { throw }
+            }
+        }
+    } finally {
+        $wc.Dispose()
+    }
+
+    Write-Host '  [VISE] Arsiv gecici klasore cikariliyor...' -ForegroundColor Cyan
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [System.IO.Compression.ZipFile]::ExtractToDirectory($zipPath, $extractDir)
+
+    $installer = Get-ChildItem -LiteralPath $extractDir -Filter 'Install-VISE.cmd' -Recurse -File | Select-Object -First 1
+    if ($null -eq $installer) {
+        throw 'VISE arsivi icinde Install-VISE.cmd bulunamadi.'
+    }
+
+    Write-Host "  [VISE] Resmi VISE kurucusu baslatiliyor ($tag)..." -ForegroundColor Cyan
+    & $installer.FullName /install $targetDir -Menu vise
+    $rc = $LASTEXITCODE
+    if ($rc -ne 0) {
+        Write-Host "  [HATA] Install-VISE.cmd cikis kodu: $rc" -ForegroundColor Red
+        exit $rc
+    }
+    exit 0
+} catch {
+    Write-Host "  [HATA] VISE kurulum hatasi: $($_.Exception.Message)" -ForegroundColor Red
+    exit 3
+} finally {
+    if ([IO.Directory]::Exists($tmpDir)) {
+        Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}

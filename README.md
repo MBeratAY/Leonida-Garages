@@ -6,7 +6,7 @@
 
 [![Release](https://img.shields.io/badge/Release-v1.0.2-00d4aa?style=for-the-badge)](../../releases/latest)
 [![Target Build](https://img.shields.io/badge/Build-1.0.2.1-1f2937?style=for-the-badge)](#requirements)
-[![VISE Bundled](https://img.shields.io/badge/VISE%201.0.1-Included-2563eb?style=for-the-badge)](#installation)
+[![VISE Auto-Install](https://img.shields.io/badge/VISE-Auto--Installer-2563eb?style=for-the-badge)](#installation)
 [![Zero levels.rpf Edits](https://img.shields.io/badge/levels.rpf-Untouched-16a34a?style=for-the-badge)](#architecture)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
 
@@ -54,7 +54,7 @@
 
 - **Game Build:** `1.0.2.1` (`game_scarlett_master.exe`)
 - **PC Runner:** VODKA, Victory, LARP, Darner, or any VISE-compatible runner
-- **VISE Mod Framework:** **Already bundled** inside the Release ZIP (`prerequisites\VISE-1.0.1\`) — **no extra downloads needed!**
+- **VISE Mod Framework:** **Automatically checked & installed** by `KURULUM.cmd` from the latest official [VISE GitHub Release](https://github.com/letilav0/VISE/releases/latest) (with SHA-256 verification) if not already present — **no manual downloads needed!**
 - **Extra Runtime Libraries:** None required
 
 ---
@@ -64,8 +64,8 @@
 1. Download **`leonida_garages_v1.0.2.zip`** from [**Releases**](../../releases/latest) and **extract the entire archive** to a folder. *(Do not run scripts directly from inside the ZIP.)*
 2. Close the game / runner.
 3. Double-click **`KURULUM.cmd`** and press **ENTER** to confirm `%LOCALAPPDATA%\VODKA` (or paste your custom runner folder path):
-   - If **VISE** is **already installed** (`1.0.1` or newer), your existing VISE files and `vise.ini` are left completely untouched.
-   - If **VISE** is **missing**, the installer detects it automatically and offers to install the bundled official **VISE 1.0.1** runtime for you.
+   - If **VISE** is **already installed**, your existing VISE files and `vise.ini` are left completely untouched (zero network calls).
+   - If **VISE** is **missing**, the installer detects it automatically and offers to download & install the **latest official VISE release** directly from [github.com/letilav0/VISE](https://github.com/letilav0/VISE/releases/latest) (SHA-256 verified, temporary files cleaned automatically).
    - Automatically checks for potential conflicts with other `loose` mods.
 4. Launch the game through your runner and purchase **Ocean Beach Garage** from the phone's **Real Estate** app (unlocks alongside Atlantic Court Garage).
 
@@ -104,7 +104,7 @@ Output: `build\modules\Release\Garaj28Unlock.asi` (depends only on `KERNEL32.dll
 
 ## 🗺️ Roadmap
 
-- [x] **v1.0.2 (Wave 1):** Ocean Beach Garage (5 native physical slots, full UI/map/legend/save integration, bundled VISE smart installer)
+- [x] **v1.0.2 (Wave 1):** Ocean Beach Garage (5 native physical slots, full UI/map/legend/save integration, smart 1-click installer with automatic latest-VISE setup)
 - [ ] **v1.1:** Second physical multi-slot garage (location chosen by community vote in Discussions!)
 - [ ] **v1.2:** Multi-garage config & zero-archive diff patching (eliminating loose `.rpf` redistribution completely)
 - [ ] **v2.0:** Leonida Real Estate Expansion Pack (multiple districts, 5–10 car physical lots)
@@ -120,7 +120,7 @@ Output: `build\modules\Release\Garaj28Unlock.asi` (depends only on `KERNEL32.dll
 - **İlk Garaj (`v1.0.2`) — Ocean Beach Garage:** Ocean Beach Mall 1. katta **5 araçlık** fiziksel otopark.
 - **Tam Oyun İçi Entegrasyon:** Telefonun orijinal **Emlak (Real Estate)** uygulamasından satın alınır; park edilen 5 araç oyunun kendi save sistemine kalıcı olarak kaydedilir.
 - **Orijinal Harita Kartları & İkonlar:** Satılık siyah `$` ikonu, 0–4 araçta sade turkuaz garaj ikonu, **5/5 tam doluyken `Otopark Dolu` kartı + sağ üst beyaz araç rozeti** ve sol `ARAÇLAR → GARAJLAR` lejand kaydı.
-- **Tek Paket / Ek İndirme Yok:** Release `.zip` paketi resmi **VISE 1.0.1** altyapısını da içerir; `KURULUM.cmd` VISE kuruluysa dokunmaz, eksikse onayınızla otomatik kurar.
+- **Hafif Paket / Otomatik Güncel VISE Kurulumu:** `KURULUM.cmd` hedef klasörde VISE kuruluysa dokunmaz; eksikse en güncel resmi [VISE](https://github.com/letilav0/VISE/releases/latest) sürümünü GitHub'dan SHA-256 doğrulayarak otomatik indirip kurar.
 - **Ayrıntılı Türkçe kurulum ve sorun giderme rehberi:** [SETUP_GUIDE.md](SETUP_GUIDE.md)
 
 ---

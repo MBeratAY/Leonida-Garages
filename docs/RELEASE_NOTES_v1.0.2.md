@@ -14,7 +14,7 @@ The first stable release of **Leonida Garages** — adding a fully native, 5-veh
   - **Full (5/5 vehicles):** Vanilla `Parking Full` card + top-right white car badge on both map and `VEHICLES → GARAGES` legend.
   - **Vanilla Property Preservation:** Automatically keeps unlocked vanilla properties (including `Store n' Bolt`) synchronized on the map and legend.
 - **Zero-Hitch NPC Slot Protection:** Prevents random ambient NPC vehicles from spawning in the 5 garage slots without affecting player or parked vehicles.
-- **All-in-One Package (No Extra Downloads):** Bundles official **VISE 1.0.1** under `prerequisites/VISE-1.0.1/`. `KURULUM.cmd` automatically checks if VISE is present — leaving existing VISE setups untouched, or installing VISE 1.0.1 for you if missing.
+- **Lightweight Package & Smart Auto-VISE Installer (~18.5 MB):** No stale third-party binary bloat! `KURULUM.cmd` checks whether VISE is installed — leaving existing VISE setups untouched, or automatically downloading & installing the **latest official VISE release** directly from [github.com/letilav0/VISE](https://github.com/letilav0/VISE/releases/latest) (with SHA-256 verification and automatic temp cleanup).
 
 ---
 
@@ -33,7 +33,7 @@ To uninstall only the garage mod (preserving VISE and other mods), run **`KALDIR
 
 - **Game Build:** `1.0.2.1` (`game_scarlett_master.exe`)
 - **Runner:** VODKA, Victory, LARP, Darner, or any VISE-compatible runner
-- **Extra Dependencies:** None (VISE `1.0.1` included; `Garaj28Unlock.asi` uses static `/MT` CRT, `KERNEL32.dll` only)
+- **Extra Dependencies:** None (`KURULUM.cmd` installs the latest official VISE automatically if missing; `Garaj28Unlock.asi` uses static `/MT` CRT, `KERNEL32.dll` only)
 - **Expected `vise.log` lines:**
   - `[GARAJ28] v1.0.2 aktif (5-slot) | area=1/1/1 ev=1/1 | card=1/1/1/1 lot=1 | legend=1/1/1/1/1 | guard=1/1/1 sdisc=1`
   - `[GARAJ28] INIT v1.0.2 | ISIM=true`

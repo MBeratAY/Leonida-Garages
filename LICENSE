@@ -28,7 +28,7 @@ the VISE extensibility framework. It is not affiliated with, endorsed by, or
 sponsored by Rockstar Games or Take-Two Interactive Software, Inc. All third-party
 trademarks remain the property of their respective owners.
 
-Bundled runtime credits:
-Release packages bundle the official VISE Runner Bundle (MIT License,
-Copyright (c) 2026 letilav0) with its original license texts preserved under
-prerequisites/VISE-1.0.1/licenses/.
+Runtime dependency credits:
+KURULUM.cmd optionally downloads and runs the official VISE Runner Bundle
+from https://github.com/letilav0/VISE/releases/latest (MIT License,
+Copyright (c) 2026 letilav0). No VISE binaries are redistributed in this package.

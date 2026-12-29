@@ -20,22 +20,19 @@ GTA VI (VODKA / VISE) için **Ocean Beach Mall 1. kat** konumunda çalışan, **
 
 ## Gereksinimler ve Paket İçeriği
 
-Bu paket **kendi kendine yeterlidir** — çalışan bir GTA VI (Build `1.0.2.1`) + Runner (VODKA vb.) kurulumunuz varsa **ekstra hiçbir şey indirmenize gerek yoktur**:
-
 | Bileşen | Durum | Açıklama |
 | :--- | :--- | :--- |
 | **GTA VI (Build `1.0.2.1`)** | Kullanıcıda olmalı | `game_scarlett_master.exe` Build `1.0.2.1` sürümü |
 | **Runner (`VODKA` vb.)** | Kullanıcıda olmalı | GTA VI'yı PC'de çalıştıran runner (`VODKA`, `Victory`, `LARP`, `Darner` vb.) |
-| **VISE `1.0.1` Mod Altyapısı** | **Pakete Dahil!** | `prerequisites\VISE-1.0.1\` klasöründe resmi VISE `1.0.1` paketi eksiksiz gelir (`vise_core.dll`, `xinput1_4.dll`, `ViceHook.dll`, `profiles\1.0.2.1.json`, `vise-vfs.asi`, `vise-luau.asi`, lisanslar). |
+| **VISE Mod Altyapısı** | **Otomatik İndirilir!** | Kurulu değilse `KURULUM.cmd` en güncel resmi [VISE](https://github.com/letilav0/VISE/releases/latest) sürümünü GitHub'dan SHA-256 doğrulamasıyla otomatik indirip kurar. Zaten kuruluysa mevcut VISE sürümünüze dokunmaz. |
 | **VC++ Redistributable** | **Gerekmez** | `Garaj28Unlock.asi` statik CRT (`/MT`) ile derlenmiştir; yalnızca `KERNEL32.dll` kullanır. |
 
-### Paket Klasör Yapısı
+### Paket Klasör Yapısı (Hafif ve Temiz — ~18.5 MB)
 
-- `KURULUM.cmd` — Akıllı otomatik kurulum aracı (VISE kuruluysa dokunmaz, eksikse paketteki VISE `1.0.1`'i onayınızla kurar, ardından garaj modunu yükler).
-- `KALDIR.cmd` — Yalnızca **Ocean Beach Garage** dosyalarını temizce kaldırır (VISE altyapısına ve diğer modlarınıza dokunmaz).
+- `KURULUM.cmd` — Akıllı otomatik kurulum aracı (VISE kuruluysa dokunmaz, eksikse en güncel resmi VISE sürümünü GitHub'dan otomatik indirip kurar, ardından garaj modunu yükler).
+- `KALDIR.cmd` — Yalnızca **Leonida Garages** dosyalarını temizce kaldırır (VISE altyapısına ve diğer modlarınıza dokunmaz).
 - `SETUP_GUIDE.md` — Bu rehber.
-- `mod_files\` — Ocean Beach Garage mod dosyaları (8 dosya).
-- `prerequisites\VISE-1.0.1\` — Resmi **VISE Runner Bundle 1.0.1** (henüz VISE kurmamış oyuncular için hazır kurulum paketi).
+- `mod_files\` — Leonida Garages mod dosyaları (8 dosya).
 
 ---
 
@@ -51,14 +48,14 @@ Bu paket **kendi kendine yeterlidir** — çalışan bir GTA VI (Build `1.0.2.1`
    - Klasör doğruysa doğrudan **ENTER** tuşuna basın.
    - VODKA veya başka bir runner (Victory, LARP, Darner vb.) farklı bir konumdaysa tam klasör yolunu yapıştırıp **ENTER** tuşuna basın.
 4. **Akıllı VISE Kontrolü:**
-   - Hedef klasörde VISE zaten kuruluysa (`1.0.1` veya daha yeni bir sürüm), mevcut kurulumunuza **dokunulmaz** ve doğrudan garaj modu kurulur.
-   - Hedef klasörde VISE eksikse betik bunu tespit eder ve paketteki hazır **`VISE 1.0.1`** altyapısını otomatik kurmak için onayınızı ister (`ENTER` ile onaylayabilirsiniz).
+   - Hedef klasörde VISE zaten kuruluysa mevcut kurulumunuza **dokunulmaz** (internete bile bağlanmaz) ve doğrudan garaj modu kurulur.
+   - Hedef klasörde VISE eksikse betik bunu tespit eder ve onayınızla en güncel resmi **VISE** sürümünü `github.com/letilav0/VISE/releases/latest` üzerinden indirip SHA-256 doğrulayarak otomatik kurar, ardından geçici dosyaları temizler.
 5. Betik ayrıca başka `loose` modlarla olası dosya çakışmalarını kontrol eder ve `[BASARILI]` mesajıyla kurulumu doğrular.
 
 ### Yöntem 2: Manuel Kurulum
 
 1. **VISE Altyapısı (henüz kurulu değilse):**
-   - `prerequisites\VISE-1.0.1\Install-VISE.cmd` dosyasına çift tıklayıp `[1] Install / Update VISE` seçeneğiyle runner klasörünüze (`%LOCALAPPDATA%\VODKA` vb.) VISE `1.0.1`'i kurun.
+   - [Resmi VISE Releases](https://github.com/letilav0/VISE/releases/latest) sayfasından en güncel `VISE-Runner-Bundle-*-windows-x64.zip` paketini indirip çıkarın ve `Install-VISE.cmd` ile runner klasörünüze (`%LOCALAPPDATA%\VODKA` vb.) kurun.
    - VISE zaten kuruluysa bu adımı atlayın.
 2. **Mod Dosyaları:**
    - `%LOCALAPPDATA%\VODKA` (veya kullandığınız runner) klasörünü açın (`Win + R` → `%LOCALAPPDATA%\VODKA` → Enter).
@@ -92,7 +89,7 @@ Bu paket **kendi kendine yeterlidir** — çalışan bir GTA VI (Build `1.0.2.1`
   1. `plugins\Garaj28Unlock.asi`
   2. `scripts\ocean_beach_garage.luau`
   3. `mods\loose\oceanbeach-garaj\` klasörü
-- **VISE Altyapısını Kaldırma (isteğe bağlı):** `KALDIR.cmd` diğer modlarınızın bozulmaması için VISE'ı silmez. VISE'ı da tamamen kaldırmak isterseniz `prerequisites\VISE-1.0.1\Install-VISE.cmd` aracındaki **`[2] Uninstall VISE`** seçeneğini kullanabilirsiniz.
+- **VISE Altyapısını Kaldırma (isteğe bağlı):** `KALDIR.cmd` diğer modlarınızın bozulmaması için VISE'ı silmez. VISE'ı da kaldırmak isterseniz resmi VISE kurucusundaki (`Install-VISE.cmd`) **`[2] Uninstall VISE`** seçeneğini kullanabilirsiniz.
 
 Ana oyun dosyalarınıza, kayıtlarınıza ve diğer modlarınıza dokunulmaz.
 
@@ -115,7 +112,7 @@ Eğer `hook ... basarisiz` uyarısı görüyorsanız oyun sürümünüz Build `1
 1. Extract `leonida_garages_v1.0.2.zip` completely to a folder.
 2. Close GTA VI / VODKA (or your runner).
 3. Run **`KURULUM.cmd`** and press **ENTER** to install into `%LOCALAPPDATA%\VODKA` (or paste your runner directory).
-   - If **VISE** is already installed, your existing VISE setup is untouched.
-   - If **VISE** is missing, the installer detects it and offers to install the bundled official **VISE 1.0.1** from `prerequisites\VISE-1.0.1\` automatically (no extra downloads needed).
+   - If **VISE** is already installed, your existing VISE setup is left untouched (no network call).
+   - If **VISE** is missing, the installer automatically fetches the latest official **VISE** release from `https://github.com/letilav0/VISE/releases/latest`, verifies its SHA-256 checksum, installs it, and cleans up temporary files.
 4. Requires GTA VI Build **1.0.2.1** and a PC runner (e.g., VODKA, Victory, LARP, Darner). No extra VC++ Redistributable required.
-5. To remove only Ocean Beach Garage (keeping VISE and other mods intact), run **`KALDIR.cmd`**.
+5. To remove only Leonida Garages (keeping VISE and other mods intact), run **`KALDIR.cmd`**.

@@ -40,7 +40,7 @@ if "%AUTO_YES%"=="0" (
     echo Kaldirilacak VODKA / Runner klasorunu onaylamak icin ENTER tusuna basin,
     echo veya farkli bir klasor yolu girin:
     set "USER_DIR="
-    set /p "USER_DIR=Hedef klasor [%VODKA_DIR%]: "
+    set /p "USER_DIR=Hedef klasor [!VODKA_DIR!]: "
     if not "!USER_DIR!"=="" set "VODKA_DIR=!USER_DIR!"
 )
 
@@ -48,7 +48,7 @@ set "VODKA_DIR=%VODKA_DIR:"=%"
 if "%VODKA_DIR:~-1%"=="\" set "VODKA_DIR=%VODKA_DIR:~0,-1%"
 
 if not exist "%VODKA_DIR%" (
-    echo [HATA] Klasor bulunamadi: %VODKA_DIR%
+    echo [HATA] Klasor bulunamadi: !VODKA_DIR!
     if "%AUTO_YES%"=="0" pause
     exit /b 1
 )
@@ -123,8 +123,9 @@ if "%HAD_ERROR%"=="1" (
 echo ================================================================
 echo   [BASARILI] Leonida Garages v1.0.2 tamamen kaldirildi.
 echo   Not: VISE altyapisi diger modlariniz icin korundu.
-echo        VISE'i de kaldirmak isterseniz prerequisites\VISE-1.0.1\Install-VISE.cmd
-echo        aracindaki [2] Uninstall VISE secenegini kullanabilirsiniz.
+echo        VISE'i de kaldirmak isterseniz resmi VISE kurucusundaki [Install-VISE.cmd]
+echo        [2] Uninstall VISE secenegini kullanabilirsiniz:
+echo        https://github.com/letilav0/VISE/releases/latest
 echo ================================================================
 echo.
 if "%AUTO_YES%"=="0" pause
