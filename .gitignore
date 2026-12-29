@@ -1,0 +1,26 @@
+# Build artifacts
+build/
+out/
+*.asi
+*.dll
+*.exe
+*.lib
+*.exp
+*.pdb
+*.obj
+*.ilk
+
+# Game / binary archives (never commit game archives or third-party bundles to git)
+*.rpf
+*.zmt
+*.zip
+*.7z
+*.dmp
+*.log
+*.bak
+
+# IDE / OS
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
