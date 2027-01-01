@@ -1,26 +1,11 @@
-# Build artifacts
-build/
-out/
-*.asi
-*.dll
-*.exe
-*.lib
-*.exp
-*.pdb
-*.obj
-*.ilk
-
-# Game / binary archives (never commit game archives or third-party bundles to git)
 *.rpf
+*.ttpf
 *.zmt
-*.zip
-*.7z
-*.dmp
-*.log
+*.ztd
+*.zdr
+*.zft
+*.awc
 *.bak
-
-# IDE / OS
-.vs/
-.vscode/
-.DS_Store
-Thumbs.db
+*.log
+_work_install/
+.vicerpf-*

@@ -1,0 +1,57 @@
+{
+  "schema": "leonida-garages.v1",
+  "version": "1.1.0-dev",
+  "garages": [
+    {
+      "id": "ocean_beach_garage",
+      "name": "Ocean Beach Garage",
+      "district": "Ocean Beach",
+      "enabled": true,
+      "price": 50000,
+      "hashes": {
+        "prop": "0x25797658",
+        "tmpl": "0x01C675FC",
+        "in1": "0x29A5F3A1",
+        "in2": "0x39A4CA33",
+        "rea": "0xB1D2DF12",
+        "own": "0x81FC5953",
+        "slot_vol_base": "0x28A00001",
+        "slot_handle_base": "0x28B00001"
+      },
+      "center": {
+        "x": 1646.099,
+        "y": 282.8635,
+        "z": 9.3374
+      },
+      "interior_aabb": {
+        "min": [1631.78, 266.97, 6.63],
+        "max": [1679.93, 309.36, 12.14]
+      },
+      "npc_block": {
+        "center": [1655.86, 288.17, 9.39],
+        "size": [54.15, 48.39, 6.01],
+        "min": [1628.78, 263.97, 6.38],
+        "max": [1682.93, 312.36, 12.39]
+      },
+      "zone_radii": {
+        "extended": 124.0,
+        "property": 64.0,
+        "interior": 46.0,
+        "z_ref": 8.64,
+        "z_tol": 4.5
+      },
+      "slots": [
+        { "x": 1637.2798, "y": 276.3119, "z": 8.6345, "heading_rad": 2.8567 },
+        { "x": 1640.9218, "y": 274.9622, "z": 8.6348, "heading_rad": 2.8777 },
+        { "x": 1645.728,  "y": 273.4408, "z": 8.6349, "heading_rad": 2.8515 },
+        { "x": 1649.328,  "y": 272.4709, "z": 8.635,  "heading_rad": 2.8587 },
+        { "x": 1666.7211, "y": 275.275,  "z": 8.6354, "heading_rad": 4.4346 },
+        { "x": 1669.17,   "y": 284.86,   "z": 8.64,   "heading_rad": 4.4349 },
+        { "x": 1669.94,   "y": 288.29,   "z": 8.64,   "heading_rad": 4.4017 },
+        { "x": 1670.96,   "y": 291.61,   "z": 8.64,   "heading_rad": 4.4227 },
+        { "x": 1673.69,   "y": 300.67,   "z": 8.64,   "heading_rad": 4.4314 },
+        { "x": 1674.43,   "y": 303.86,   "z": 8.64,   "heading_rad": 4.4244 }
+      ]
+    }
+  ]
+}
