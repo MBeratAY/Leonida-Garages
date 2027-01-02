@@ -6,8 +6,9 @@ Adds **Ocean Beach Garage** (10 vehicle slots) as a purchasable property in GTA 
 > Contains **zero copyrighted game files** (no `.rpf`, `.ttpf`, or `.zmt`). `KURULUM.cmd` builds the loose override files locally from your own GTA VI installation in ~15–30 seconds.
 
 ## Requirements
-- GTA VI Build `1.0.2.1` running via **VODKA**
-- **VISE** (`vise-luau.asi`) & **vicerpf-modloader** (`vicerpf_mods.dll`)
+- GTA VI Build `1.0.2.1` running via **VODKA** (or compatible VISE runner)
+- **VISE:** Checked automatically by `KURULUM.cmd` — existing setups are left untouched; if missing, the latest official release is downloaded from `github.com/letilav0/VISE` with SHA-256 verification.
+- **vicerpf-modloader** (`vicerpf_mods.dll`)
 - **Node.js** (v18+) and **vicerpf v0.16+**
 
 ## Quick Install / Hizli Kurulum
@@ -17,4 +18,4 @@ Adds **Ocean Beach Garage** (10 vehicle slots) as a purchasable property in GTA 
 4. Wait ~15–30 seconds for local loose packing to finish, then launch GTA VI via VODKA.
 
 ## Uninstall / Kaldirma
-- Close the game and double-click **`KALDIR.cmd`**.
+- Close the game and double-click **`KALDIR.cmd`** (preserves VISE and other mods).

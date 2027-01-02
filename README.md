@@ -2,51 +2,45 @@
 
 # Leonida Garages
 
-### Native Multi-Slot Physical Garage Expansion — Built on VISE
+**Native Multi-Slot Physical Garage Expansion — Built on VISE**
 
-[![Release](https://img.shields.io/badge/Release-v1.0.2-00d4aa?style=for-the-badge)](../../releases/latest)
-[![Target Build](https://img.shields.io/badge/Build-1.0.2.1-1f2937?style=for-the-badge)](#requirements)
-[![VISE Auto-Install](https://img.shields.io/badge/VISE-Auto--Installer-2563eb?style=for-the-badge)](#installation)
-[![Zero levels.rpf Edits](https://img.shields.io/badge/levels.rpf-Untouched-16a34a?style=for-the-badge)](#architecture)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
+![Release](https://img.shields.io/badge/RELEASE-V1.1.0-00d1b2?style=for-the-badge)
+![Build](https://img.shields.io/badge/BUILD-1.0.2.1-2b3137?style=for-the-badge)
+![VISE](https://img.shields.io/badge/VISE-AUTO--INSTALLER-2563eb?style=for-the-badge)
+![levels.rpf](https://img.shields.io/badge/LEVELS.RPF-UNTOUCHED-16a34a?style=for-the-badge)
+![License](https://img.shields.io/badge/LICENSE-MIT-f59e0b?style=for-the-badge)
 
-**Not a menu spawner — real, buyable, save-persistent physical garages integrated directly into the phone Real Estate app, native Pause Map info cards, map legend, and vehicle storage system.**
+*Not a menu spawner — real, buyable, save-persistent physical garages integrated directly into the phone Real Estate app, custom listing photos, native Pause Map info cards, map legend, and vehicle storage system.*
 
-[English](#-overview) • [Türkçe](#-türkçe-özet) • [Download Latest Release](../../releases/latest) • [Setup Guide](SETUP_GUIDE.md) • [Roadmap](#-roadmap)
+[English](#-overview) · [Türkçe](#-türkçe-özet) · [Download Latest Release](https://github.com/CRPlanner/Leonida-Garages/releases/latest) · [Setup Guide](SETUP_GUIDE.md) · [Roadmap](#-roadmap)
 
 </div>
 
 ---
 
-<!-- Add your showcase screenshots here once uploaded to GitHub Issues / assets/ -->
-<!--
-| For Sale & Real Estate App | 5 Physical Slots (Ocean Beach Mall) | Pause Map Info Card & Legend | Full Garage Badge (5/5) |
-| :---: | :---: | :---: | :---: |
-| ![For Sale](assets/01_forsale.jpg) | ![5 Slots](assets/02_parked.jpg) | ![Legend](assets/03_legend.jpg) | ![Full](assets/04_full.jpg) |
--->
-
 ## ✨ Overview
 
 **Leonida Garages** expands story mode with brand-new, fully native multi-vehicle physical garages across Leonida — without touching `levels.rpf` or breaking existing properties.
 
-### Wave 1 — Included Now (`v1.0.2`)
+### Wave 1 — Included Now (`v1.1.0`)
 
 | # | Garage | District | Capacity | Status |
 | :---: | :--- | :--- | :---: | :---: |
-| **1** | **Ocean Beach Garage** *(Ocean Beach Mall — 1st Floor)* | Ocean Beach | **5 Vehicles** | ✅ Live (`v1.0.2`) |
-| **2** | *Community Vote — Next District* | *TBD* | *5–10 Vehicles* | 🗳️ Planned (`v1.1`) |
+| **1** | **Ocean Beach Garage** *(Ocean Beach Mall — 1st Floor)* | Ocean Beach | **10 Vehicles** | ✅ Live (`v1.1.0`) |
+| **2** | *Community Vote — Next District* | TBD | *5–10 Vehicles* | 🗳️ Planned (`v1.2`) |
 
 ### What Makes It Native?
 
-- **In-Game Phone Real Estate App:** Appears alongside vanilla properties, purchasable with in-game cash, with a working **"View on Map"** focus button.
-- **True Native Save Persistence (5 Physical Slots):** Drive in, park in any of the 5 spots, step out — the engine saves your vehicles directly in your standard story save. Drive them back out to free the slot.
+- **In-Game Phone Real Estate App & 4 Custom Listing Photos:** Appears alongside vanilla properties, purchasable with in-game cash, complete with a **4-photo carousel (`1/4` – `4/4`, `512x512` BC7)** and a working **"View on Map"** focus button.
+- **True Native Save Persistence (10 Physical Slots):** Drive in, park in any of the **10** spots, step out — the engine saves your vehicles directly in your standard story save. Drive them back out to free the slot.
 - **Native Pause Map Info Cards & Icons:**
-  - **For Sale:** Black garage + `$` icon, price, description, spot count (`5`), and *View in App* prompt.
-  - **Owned (0–4 vehicles parked):** Clean teal garage icon showing stored vehicle names and `+N FREE SPOTS`.
-  - **Parking Full (5/5 vehicles parked):** Automatically switches to the vanilla **`Parking Full`** card and displays the top-right **white vehicle badge** on both the map icon and the legend list.
-- **Pause Map Legend (`VEHICLES → GARAGES`):** Automatically registers in the native Garages category while preserving every vanilla property (including `Store n' Bolt`).
-- **Zero-Hitch NPC Vehicle Protection:** Blocks random ambient car generators across all 5 parking slots without touching player vehicles or parked garage cars.
-- **Safe & Reversible:** Never modifies `levels.rpf`. Built with static CRT (`/MT`, `KERNEL32.dll` only — no VC++ Redistributable required).
+  - **For Sale:** Black garage `$` icon, price, description, spot count (`10`), and *View in App* prompt.
+  - **Owned (0–9 vehicles parked):** Clean teal garage icon showing stored vehicle names and `+N FREE SPOTS`.
+  - **Parking Full (10/10 vehicles parked):** Automatically switches to the vanilla `Parking Full` card and displays the top-right **white vehicle badge** on both the map icon and the legend list.
+- **Pause Map Legend (`VEHICLES -> GARAGES`):** Automatically registers in the native Garages category while preserving every vanilla property (including `Store n' Bolt`).
+- **Zero-Hitch NPC Vehicle Protection:** Blocks ambient and scenario NPC vehicles across all **10** parking slots without touching player vehicles or parked garage cars.
+- **Clean Patcher & Zero Game Files:** The repository and Clean edition ship **zero copyrighted `.rpf`, `.ttpf`, or `.zmt` archives**. Everything is patched locally onto your own game data into the runner's `loose` folder.
+- **Safe & Reversible:** Never modifies `levels.rpf` or original game archives. Built with static CRT (`/MT`, `KERNEL32.dll` only — no VC++ Redistributable required).
 
 ---
 
@@ -54,23 +48,25 @@
 
 - **Game Build:** `1.0.2.1` (`game_scarlett_master.exe`)
 - **PC Runner:** VODKA, Victory, LARP, Darner, or any VISE-compatible runner
-- **VISE Mod Framework:** **Automatically checked & installed** by `KURULUM.cmd` from the latest official [VISE GitHub Release](https://github.com/letilav0/VISE/releases/latest) (with SHA-256 verification) if not already present — **no manual downloads needed!**
-- **Extra Runtime Libraries:** None required
+- **VISE Mod Framework:** Automatically checked & installed by `KURULUM.cmd` from the latest official [VISE GitHub Release](https://github.com/letilav0/VISE/releases/latest) (with SHA-256 verification) if not already present — **no manual downloads needed!**
+- **vicerpf-modloader:** `vicerpf_mods.dll` inside `<runner>\mods\` (required to load loose overrides)
+- **Clean Patcher Edition Only:** **Node.js (v18+)** and **vicerpf v0.16+** (used only during `KURULUM.cmd` local build; ~15–30 seconds)
 
 ---
 
 ## 🚀 Installation
 
-1. Download **`leonida_garages_v1.0.2.zip`** from [**Releases**](../../releases/latest) and **extract the entire archive** to a folder. *(Do not run scripts directly from inside the ZIP.)*
+1. Download **`leonida-garages-v1.1.0-clean.zip`** (~2 MB, recommended) *(or `leonida-garages-v1.1.0-full-rpf.zip` if available)* from [Releases](https://github.com/CRPlanner/Leonida-Garages/releases/latest) and **extract the entire archive** to a folder. *(Do not run scripts directly from inside the ZIP.)*
 2. Close the game / runner.
-3. Double-click **`KURULUM.cmd`** and press **ENTER** to confirm `%LOCALAPPDATA%\VODKA` (or paste your custom runner folder path):
-   - If **VISE** is **already installed**, your existing VISE files and `vise.ini` are left completely untouched (zero network calls).
-   - If **VISE** is **missing**, the installer detects it automatically and offers to download & install the **latest official VISE release** directly from [github.com/letilav0/VISE](https://github.com/letilav0/VISE/releases/latest) (SHA-256 verified, temporary files cleaned automatically).
-   - Automatically checks for potential conflicts with other `loose` mods.
+3. Double-click **`KURULUM.cmd`** (targets `%LOCALAPPDATA%\VODKA` by default):
+   - If **VISE is already installed**, your existing VISE files and `vise.ini` are left completely untouched.
+   - If **VISE is missing**, `tools\ensure_vise.ps1` automatically downloads & installs the latest official release from [github.com/letilav0/VISE](https://github.com/letilav0/VISE) (SHA-256 verified, temporary files cleaned automatically).
+   - For the **Clean** edition, confirm your GTA VI `Game` folder and `vicerpf.exe` path when prompted — local loose files and the 4 phone listing photos will be packed in ~15–30 seconds.
 4. Launch the game through your runner and purchase **Ocean Beach Garage** from the phone's **Real Estate** app (unlocks alongside Atlantic Court Garage).
 
-To remove only this mod while keeping VISE and your other mods intact, run **`KALDIR.cmd`**.  
-For manual installation & troubleshooting steps, see [**SETUP_GUIDE.md**](SETUP_GUIDE.md).
+To remove only this mod while keeping VISE and your other mods intact, close the game and run **`KALDIR.cmd`**.
+
+For manual installation & troubleshooting steps, see [SETUP_GUIDE.md](SETUP_GUIDE.md).
 
 ---
 
@@ -79,14 +75,25 @@ For manual installation & troubleshooting steps, see [**SETUP_GUIDE.md**](SETUP_
 ```text
 Leonida-Garages/
 ├── src/
-│   ├── plugin.cpp               # Native C++20 VISE plugin (ABI 1.1, static /MT CRT)
-│   └── CMakeLists.txt           # CMake build script (requires VISE Developer SDK)
+│   ├── plugin.cpp                   # Native C++20 VISE plugin (static /MT CRT)
+│   └── CMakeLists.txt               # CMake build script (requires VISE Developer SDK)
+├── plugins/
+│   └── Garaj28Unlock.asi            # Prebuilt C++ plugin
 ├── scripts/
-│   └── ocean_beach_garage.luau  # Map blip state, full-garage badge, NPC slot guard, discovery sync
-├── installer/
-│   ├── KURULUM.cmd              # Smart installer (auto-detects VISE & loose-mod conflicts)
-│   └── KALDIR.cmd               # Clean uninstaller (preserves VISE & other mods)
-└── SETUP_GUIDE.md               # Detailed Turkish + English installation & troubleshooting guide
+│   └── leonida_garages.luau         # Multi-garage blip state, full badge, NPC slot guard, discovery sync
+├── config/
+│   └── garages.json                 # Multi-garage coordinates, slots, pricing & metadata config
+├── assets/
+│   └── ocean_beach_garage/
+│       └── obg_photo_01..04.png     # 4 custom 512x512 Real Estate phone listing photos
+├── tools/
+│   ├── build_leonida_garages.js     # Local catalog / realestate XML builder
+│   ├── pack_photos.js               # PSIN Block-2 + ttdb_ui.ttpf 4-photo injector
+│   ├── install_clean.js             # Clean local patcher orchestrator
+│   └── ensure_vise.ps1              # Smart Auto-VISE verifier & downloader (SHA-256)
+├── KURULUM.cmd                      # 1-click installer
+├── KALDIR.cmd                       # Clean uninstaller (preserves VISE & other mods)
+└── SETUP_GUIDE.md                   # Turkish + English installation & troubleshooting guide
 ```
 
 ### Building the C++ Plugin from Source
@@ -105,27 +112,28 @@ Output: `build\modules\Release\Garaj28Unlock.asi` (depends only on `KERNEL32.dll
 ## 🗺️ Roadmap
 
 - [x] **v1.0.2 (Wave 1):** Ocean Beach Garage (5 native physical slots, full UI/map/legend/save integration, smart 1-click installer with automatic latest-VISE setup)
-- [ ] **v1.1:** Second physical multi-slot garage (location chosen by community vote in Discussions!)
-- [ ] **v1.2:** Multi-garage config & zero-archive diff patching (eliminating loose `.rpf` redistribution completely)
+- [x] **v1.1.0 (Wave 1 Major Update):** Upgraded Ocean Beach Garage to **10 physical slots**, added **4 custom Real Estate app photos**, multi-garage config (`garages.json`), and **Clean Local Patcher** (eliminating `.rpf`/`.ttpf` redistribution completely)
+- [ ] **v1.2 (Wave 2):** Second physical multi-slot garage (location chosen by community vote in Discussions!)
 - [ ] **v2.0:** Leonida Real Estate Expansion Pack (multiple districts, 5–10 car physical lots)
 
-> **Want to pick the next garage location?** Open a suggestion or vote in [**Issues / Discussions**](../../issues)!
+> Want to pick the next garage location? Open a suggestion or vote in [Issues / Discussions](https://github.com/CRPlanner/Leonida-Garages/issues)!
 
 ---
 
 ## 🇹🇷 Türkçe Özet
 
-**Leonida Garages**, hikâye moduna `levels.rpf` dosyasına hiç dokunmadan yeni, **tam yerel (native) çok araçlı fiziksel garajlar** ekleyen genişletilebilir bir VISE mod projesidir.
+**Leonida Garages**, hikâye moduna `levels.rpf` dosyasına hiç dokunmadan yeni, **tam yerel (native) çok araçlı fiziksel garajlar** ekleyebilen genişletilebilir bir VISE mod projesidir.
 
-- **İlk Garaj (`v1.0.2`) — Ocean Beach Garage:** Ocean Beach Mall 1. katta **5 araçlık** fiziksel otopark.
-- **Tam Oyun İçi Entegrasyon:** Telefonun orijinal **Emlak (Real Estate)** uygulamasından satın alınır; park edilen 5 araç oyunun kendi save sistemine kalıcı olarak kaydedilir.
-- **Orijinal Harita Kartları & İkonlar:** Satılık siyah `$` ikonu, 0–4 araçta sade turkuaz garaj ikonu, **5/5 tam doluyken `Otopark Dolu` kartı + sağ üst beyaz araç rozeti** ve sol `ARAÇLAR → GARAJLAR` lejand kaydı.
-- **Hafif Paket / Otomatik Güncel VISE Kurulumu:** `KURULUM.cmd` hedef klasörde VISE kuruluysa dokunmaz; eksikse en güncel resmi [VISE](https://github.com/letilav0/VISE/releases/latest) sürümünü GitHub'dan SHA-256 doğrulayarak otomatik indirip kurar.
-- **Ayrıntılı Türkçe kurulum ve sorun giderme rehberi:** [SETUP_GUIDE.md](SETUP_GUIDE.md)
+- **İlk Garaj (`v1.1.0`) — Ocean Beach Garage:** Ocean Beach Mall 1. katta **10 araçlık** fiziksel otopark.
+- **4 Özel İlan Fotoğraflı Emlak Uygulaması:** Telefonun orijinal **Emlak (Real Estate)** uygulamasında 4 fotoğraflı galeri (`1/4` – `4/4`) ile listelenir; park edilen 10 araç oyunun kendi save sistemine kalıcı olarak kaydedilir.
+- **Orijinal Harita Kartları & İkonlar:** Satılık siyah `$` ikonu, 0–9 araçta sade turkuaz garaj ikonu, **10/10 tam doluyken** `Otopark Dolu` kartı + sağ üst beyaz araç rozeti ve sol `ARAÇLAR -> GARAJLAR` lejand kaydı.
+- **Temiz Yama (~2 MB) + Otomatik Güncel VISE Kurulumu:** `KURULUM.cmd` telifli oyun dosyası barındırmadan kendi oyununuz üzerinden ~15–30 saniyede yerel yama üretir; hedef klasörde VISE kuruluysa dokunmaz, eksikse en güncel resmi VISE sürümünü GitHub'dan SHA-256 doğrulayarak otomatik kurar.
+- Ayrıntılı kurulum ve sorun giderme rehberi: [SETUP_GUIDE.md](SETUP_GUIDE.md)
 
 ---
 
 ## 🙏 Credits & Disclaimer
 
-- **VISE Framework:** Built on [VISE](https://letilav0.github.io/VISE/) by **letilav0** (MIT License).
+- **VISE Framework:** Built on [VISE](https://github.com/letilav0/VISE) by **letilav0** (MIT License).
+- **vicerpf & vicerpf-modloader:** Local archive/texture patching and loose override loading powered by [vicerpf](https://github.com/0x000NULL/vicerpf) and [vicerpf-modloader](https://github.com/0x000NULL/vicerpf-modloader) by **0x000NULL**.
 - **Disclaimer:** Unofficial, non-commercial community modification. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.

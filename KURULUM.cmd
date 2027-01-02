@@ -34,6 +34,14 @@ if not errorlevel 1 (
     exit /b 1
 )
 
+echo [0/4] VISE kurulumu kontrol ediliyor...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%SRC_DIR%tools\ensure_vise.ps1" "%VODKA_DIR%"
+if errorlevel 1 (
+    echo [HATA] Otomatik VISE kurulumu basarisiz oldu.
+    pause
+    exit /b 1
+)
+
 node "%SRC_DIR%tools\install_clean.js" "%VODKA_DIR%"
 if errorlevel 1 (
     echo.
